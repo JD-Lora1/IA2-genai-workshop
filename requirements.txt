@@ -1,0 +1,11 @@
+evaluate
+sacrebleu
+rouge-score
+bert-score
+bleurt
+datasets
+pandas
+numpy
+matplotlib
+gradio
+jupyter
