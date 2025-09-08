@@ -35,16 +35,16 @@ This micro‑class introduces automatic and human evaluation for summarization a
 
 ## What Are Evaluation Metrics?
 
-An **evaluation metric** is a function that assigns a number to quantify the quality of a generated text compared with one or more references.  Metrics allow rapid comparison of systems but can introduce bias.  Many early metrics rely on *n‑gram* overlap【449703357427748†L23-L45】, while newer ones use embeddings or learned models.  
+An **evaluation metric** is a function that assigns a number to quantify the quality of a generated text compared with one or more references.  Metrics allow rapid comparison of systems but can introduce bias.  Many early metrics rely on *n‑gram* overlap, while newer ones use embeddings or learned models.  
 
-Metrics are useful proxies but **should not be treated as absolute truths**【579992067769569†L12-L30】. Always consider multiple metrics and include human judgement.
+Metrics are useful proxies but **should not be treated as absolute truths**. Always consider multiple metrics and include human judgement.
 
 ---
 
 ## N‑gram‑Based Metrics
 
-- **BLEU** measures how many *n*-grams in the candidate appear in the reference; it is precision‑oriented and includes a brevity penalty【449703357427748†L23-L45】.
-- **ROUGE‑L** computes the longest common subsequence between candidate and reference, focusing on recall【810535653982499†L62-L140】.
+- **BLEU** measures how many *n*-grams in the candidate appear in the reference; it is precision‑oriented and includes a brevity penalty.
+- **ROUGE‑L** computes the longest common subsequence between candidate and reference, focusing on recall.
 
 **Strengths:** simple, fast, reproducible.  
 **Limitations:** insensitive to synonyms and paraphrases; penalises rephrasing and different order.
@@ -53,27 +53,27 @@ Metrics are useful proxies but **should not be treated as absolute truths**【57
 
 ## Embedding‑Based Metrics
 
-- **BERTScore** leverages contextual embeddings from BERT to compute precision and recall via cosine similarity【183871803919365†L39-L58】.
+- **BERTScore** leverages contextual embeddings from BERT to compute precision and recall via cosine similarity.
 - It better reflects semantic similarity and handles paraphrases and word order variations.
 
 **Strengths:** captures meaning beyond exact matches.  
-**Limitations:** slower to compute; depends on the pre‑trained model and may inherit its biases【183871803919365†L39-L58】.
+**Limitations:** slower to compute; depends on the pre‑trained model and may inherit its biases.
 
 ---
 
 ## Learned Metrics
 
-- **BLEURT** fine‑tunes a BERT‑based model on millions of synthetic and a few thousand human‑rated examples【579992067769569†L12-L30】.
+- **BLEURT** fine‑tunes a BERT‑based model on millions of synthetic and a few thousand human‑rated examples.
 - It achieves state‑of‑the‑art correlation with human judgements and adapts to distribution shifts.
 
 **Strengths:** high correlation with human ratings; robust to paraphrasing and noise.  
-**Limitations:** requires fine‑tuning and may be biased to training data; less interpretable【579992067769569†L12-L30】.
+**Limitations:** requires fine‑tuning and may be biased to training data; less interpretable.
 
 ---
 
 ## MQM & Human Evaluation
 
-**MQM (Multidimensional Quality Metrics)** is a framework for analytic translation quality evaluation【884654263888007†L76-L90】.  It uses a standardized error typology to identify quality issues and reduces subjectivity.  In this workshop we employ a simplified **MQM‑lite** rubric with three dimensions:
+**MQM (Multidimensional Quality Metrics)** is a framework for analytic translation quality evaluation.  It uses a standardized error typology to identify quality issues and reduces subjectivity.  In this workshop we employ a simplified **MQM‑lite** rubric with three dimensions:
 
 | Dimension | Description |
 |-----------|------------|
@@ -81,7 +81,7 @@ Metrics are useful proxies but **should not be treated as absolute truths**【57
 | **Fluency** | Is the text grammatical and natural? |
 | **Consistency** | Is terminology used consistently and the output internally coherent? |
 
-Human evaluation complements automatic metrics, especially when metrics disagree【579992067769569†L47-L55】.
+Human evaluation complements automatic metrics, especially when metrics disagree.
 
 ---
 
@@ -103,7 +103,7 @@ This conceptual illustration shows three families of metrics:
 
 **See:** Examine the results table and note how scores differ across metrics.  Which metric shows the highest variation? Which are most similar?  
 
-**Think:** Why might BLEU and ROUGE disagree with BERTScore or BLEURT on certain examples?【183871803919365†L31-L62】 Reflect on the strengths and weaknesses discussed earlier.
+**Think:** Why might BLEU and ROUGE disagree with BERTScore or BLEURT on certain examples?  Reflect on the strengths and weaknesses discussed earlier.
 
 ---
 
@@ -113,7 +113,7 @@ This conceptual illustration shows three families of metrics:
 
 **See:** Observe the correlation plot between metric scores and human ratings.  Does any metric align better with human evaluation?  Are there cases where metrics rank systems differently?
 
-**Think:** When metrics disagree, which one do you trust more and why?  Could combining metrics provide a more reliable indicator?【579992067769569†L47-L55】
+**Think:** When metrics disagree, which one do you trust more and why?  Could combining metrics provide a more reliable indicator?
 
 ---
 
@@ -126,7 +126,7 @@ Which metric relies on contextual embeddings rather than exact *n*-gram matches?
 - C) **BERTScore**
 - D) **None of the above**
 
-*Answer:* C. BERTScore uses BERT embeddings to compare sentences【183871803919365†L39-L58】.
+*Answer:* C. BERTScore uses BERT embeddings to compare sentences.
 
 ---
 
@@ -135,11 +135,11 @@ Which metric relies on contextual embeddings rather than exact *n*-gram matches?
 Which of the following statements about **BLEURT** is true?
 
 - A) It counts overlapping *n*-grams between candidate and reference.
-- B) It is a learned metric fine‑tuned on synthetic and human‑rated data【579992067769569†L12-L30】.
+ - B) It is a learned metric fine‑tuned on synthetic and human‑rated data.
 - C) It does not require any training data.
 - D) It only works for machine translation and not summarization.
 
-*Answer:* B. BLEURT is trained on synthetic and human evaluation data to model human judgments【579992067769569†L12-L30】.
+*Answer:* B. BLEURT is trained on synthetic and human evaluation data to model human judgments.
 
 ---
 
@@ -149,10 +149,10 @@ Why is it important to combine automatic metrics with human evaluation?
 
 - A) Metrics capture all aspects of quality and human evaluation is unnecessary.
 - B) Human evaluation reduces subjectivity and bias.
-- C) Metrics can be biased and may disagree; human ratings provide a more reliable ground truth【884654263888007†L76-L90】.
+ - C) Metrics can be biased and may disagree; human ratings provide a more reliable ground truth.
 - D) Combining them increases computational cost without any benefit.
 
-*Answer:* C. Human evaluation complements metrics because it captures nuance and can reveal when metrics fail【579992067769569†L47-L55】.
+*Answer:* C. Human evaluation complements metrics because it captures nuance and can reveal when metrics fail.
 
 ---
 
@@ -166,11 +166,11 @@ Next, explore your own datasets and models using the provided notebooks and appl
 
 ## Sources
 
-* BLEU: Papineni et al., 2002【449703357427748†L23-L45】  
-* ROUGE: Lin, 2004【810535653982499†L8-L23】  
-* BERTScore: Zhang et al., 2019【183871803919365†L11-L23】  
-* BLEURT: Sellam et al., 2020【579992067769569†L12-L30】  
-* MQM: Overview from TheMQM.org【884654263888007†L76-L90】  
-* WMT Metrics Shared Task【310327802452845†L10-L18】
+* **BLEU:** Papineni et al., 2002 – [ACL Anthology](https://aclanthology.org/P02-1040.pdf)  
+* **ROUGE:** Lin, 2004 – [Microsoft Research](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/07/was2004.pdf)  
+* **BERTScore:** Zhang et al., 2019 – [arXiv](https://arxiv.org/pdf/1904.09675.pdf)  
+* **BLEURT:** Sellam et al., 2020 – [ACL Anthology](https://aclanthology.org/2020.acl-main.704.pdf)  
+* **MQM:** Overview from [TheMQM.org](https://themqm.org/)  
+* **WMT Metrics Shared Task** – [WMT Metrics Task](https://wmt-metrics-task.github.io/)
 
 ---

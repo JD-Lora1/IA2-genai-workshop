@@ -63,8 +63,8 @@ If you prefer to import into **Canva**, upload `deck.md` or the exported PDF and
 - Explain why evaluation is critical for generative AI models.
 - Compute and interpret several automatic metrics (BLEU, ROUGE‑L, BERTScore, BLEURT).
 - Understand the strengths and limitations of *n*-gram, embedding‑based and learned metrics.
-- Use the MQM‑lite rubric to perform human evaluation and appreciate subjectivity and context.【884654263888007†L76-L90】
-- Combine multiple metrics and human evaluation for robust assessment.【579992067769569†L47-L55】
+ - Use the MQM‑lite rubric to perform human evaluation and appreciate subjectivity and context.
+ - Combine multiple automatic metrics and human evaluation for a robust assessment.
 
 ## Runbook by Duration
 
@@ -80,25 +80,25 @@ For the 90‑minute session, the extra time can be used for a document‑level d
 
 ## Assessment
 
-Automatic metrics provide fast and reproducible scores but have limitations.  For example, BLEU and ROUGE rely on surface *n*-gram overlap and may penalize paraphrases【810535653982499†L62-L140】, whereas BERTScore and BLEURT use contextual embeddings and learned models【183871803919365†L39-L58】【579992067769569†L12-L30】.  No metric captures all aspects of quality; **metric absolutism** should be avoided.
+Automatic metrics provide fast and reproducible scores but have limitations.  For example, BLEU and ROUGE rely on surface *n*-gram overlap and may penalize paraphrases; see Papineni et al. (2002) and Lin (2004) for details on these metrics.  In contrast, BERTScore and BLEURT use contextual embeddings and learned models (Zhang et al., 2019; Sellam et al., 2020).  No single metric captures all aspects of quality; **metric absolutism** should be avoided.
 
 To assess a system comprehensively:
 
 1. **Compute multiple metrics** on your outputs using the provided notebooks.
 2. **Collect human annotations** with the Gradio app using the MQM‑lite rubric (Adequacy, Fluency, Consistency).  Export to `human_eval.csv`.
 3. **Analyse correlations** between metrics and human scores in `02_compare_systems.ipynb`.  Look for disagreements and investigate the underlying examples.
-4. **Discuss findings** with peers.  When metrics disagree, rely on human judgment to understand the source of disagreement and adjust your evaluation strategy【579992067769569†L47-L55】.
+4. **Discuss findings** with peers.  When metrics disagree, rely on human judgment to understand the source of disagreement and adjust your evaluation strategy.
 
 ## Sources
 
 The core papers and resources used in this workshop are listed below and are also referenced in the slides and notebooks.
 
-* **BLEU** – Papineni et al., 2002: proposes the bilingual evaluation understudy metric, a quick and inexpensive automatic evaluation for machine translation【449703357427748†L23-L45】.
-* **ROUGE** – Lin, 2004: introduces a recall‑oriented metric for automatic evaluation of summaries【810535653982499†L8-L23】.
-* **BERTScore** – Zhang et al., 2019: evaluates text generation using contextual embeddings from BERT【183871803919365†L39-L58】.
-* **BLEURT** – Sellam et al., 2020: a learned metric based on BERT trained on synthetic and human‑rated examples【579992067769569†L12-L30】.
-* **MQM** – Official MQM website provides an overview of multidimensional quality metrics for translation【884654263888007†L76-L90】.
-* **WMT Metrics Shared Task** – describes how metrics are evaluated against human judgments at system and segment levels【310327802452845†L10-L18】.
+* **BLEU** – Papineni et al., 2002: proposes the bilingual evaluation understudy metric, a quick and inexpensive automatic evaluation for machine translation ([ACL Anthology](https://aclanthology.org/P02-1040.pdf)).
+* **ROUGE** – Lin, 2004: introduces a recall‑oriented metric for automatic evaluation of summaries ([Microsoft Research](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/07/was2004.pdf)).
+* **BERTScore** – Zhang et al., 2019: evaluates text generation using contextual embeddings from BERT ([arXiv](https://arxiv.org/pdf/1904.09675.pdf)).
+* **BLEURT** – Sellam et al., 2020: a learned metric based on BERT trained on synthetic and human‑rated examples ([ACL Anthology](https://aclanthology.org/2020.acl-main.704.pdf)).
+* **MQM** – The official MQM website provides an overview of multidimensional quality metrics for translation ([themqm.org](https://themqm.org/)).
+* **WMT Metrics Shared Task** – describes how metrics are evaluated against human judgments at system and segment levels ([WMT Metrics Task](https://wmt-metrics-task.github.io/)).
 
 For additional readings, consult `docs/reading_list.md`.
 

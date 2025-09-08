@@ -9,12 +9,12 @@ Explicar a estudiantes los conceptos fundamentales de evaluación de sistemas ge
 ## Conceptos clave
 
 - **Métrica (metric)**: Una función que asigna un número para evaluar la calidad de un texto generado en comparación con uno o más textos de referencia.  Ejemplos: BLEU, ROUGE.
-- **n-grama (n-gram)**: Secuencia de *n* palabras consecutivas en un texto.  Las métricas como BLEU se basan en la coincidencia de *n*-gramas【810535653982499†L62-L140】.
-- **Embeddings (embeddings)**: Representaciones vectoriales de palabras o frases que capturan su significado contextual.  Las métricas como BERTScore y BLEURT utilizan embeddings para comparar textos【183871803919365†L39-L58】.
-- **Correlación (correlation)**: Medida estadística que indica qué tan bien una métrica automática está alineada con la evaluación humana.  Por ejemplo, las competiciones WMT buscan maximizar la correlación entre métricas y evaluaciones humanas【310327802452845†L10-L18】.
-- **Sesgo (bias)**: Tendencia de una métrica a favorecer ciertos estilos o estructuras, lo cual puede llevar a evaluaciones injustas.  Por ejemplo, métricas basadas en *n*-gramas penalizan paráfrasis y cambios en el orden de las palabras【183871803919365†L31-L62】.
-- **Evaluación humana (human evaluation)**: Proceso de pedir a personas que juzguen la calidad de un texto generado.  Suele ser costoso y lento, pero es más confiable en casos ambiguos【579992067769569†L47-L55】.
-- **MQM (Multidimensional Quality Metrics)**: Marco de evaluación analítica que utiliza una tipología de errores y modelos de puntuación para medir la calidad de una traducción【884654263888007†L76-L90】.
+ - **n-grama (n-gram)**: Secuencia de *n* palabras consecutivas en un texto.  Las métricas como BLEU se basan en la coincidencia de *n*-gramas (ver Papineni et al., 2002).
+ - **Embeddings (embeddings)**: Representaciones vectoriales de palabras o frases que capturan su significado contextual.  Las métricas como BERTScore y BLEURT utilizan estas representaciones para comparar textos (Zhang et al., 2019; Sellam et al., 2020).
+ - **Correlación (correlation)**: Medida estadística que indica qué tan bien una métrica automática está alineada con la evaluación humana.  Por ejemplo, las competiciones WMT buscan maximizar la correlación entre métricas y evaluaciones humanas.
+ - **Sesgo (bias)**: Tendencia de una métrica a favorecer ciertos estilos o estructuras, lo cual puede llevar a evaluaciones injustas.  Por ejemplo, métricas basadas en *n*-gramas penalizan paráfrasis y cambios en el orden de las palabras.
+ - **Evaluación humana (human evaluation)**: Proceso de pedir a personas que juzguen la calidad de un texto generado.  Suele ser costoso y lento, pero es más confiable en casos ambiguos.
+ - **MQM (Multidimensional Quality Metrics)**: Marco de evaluación analítica que utiliza una tipología de errores y modelos de puntuación para medir la calidad de una traducción (ver https://themqm.org/).
 
 ## Preguntas de comprensión
 
@@ -26,7 +26,7 @@ Explicar a estudiantes los conceptos fundamentales de evaluación de sistemas ge
 
 ## Trampas comunes
 
-- **Metric absolutism**: Creer que una métrica automática representa la verdad absoluta.  Ninguna métrica captura todos los aspectos de calidad; siempre se recomienda combinar varias métricas y evaluación humana.【579992067769569†L12-L30】
+ - **Metric absolutism**: Creer que una métrica automática representa la verdad absoluta.  Ninguna métrica captura todos los aspectos de calidad; siempre se recomienda combinar varias métricas y evaluación humana.
 - **Pequeño tamaño de muestra**: Evaluar sistemas con muy pocos ejemplos puede llevar a conclusiones erróneas.  Utilizar al menos 10–20 ejemplos en los ejercicios.
 - **Ignorar sesgos**: Las métricas entrenadas (p. ej., BLEURT) pueden estar sesgadas hacia ciertos dominios; hay que reconocer sus limitaciones.
 
